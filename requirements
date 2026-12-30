@@ -1,8 +1,8 @@
-streamlit>=1.42
+streamlit[auth]>=1.42
 Authlib>=1.3.2
+httpx>=0.24.1
 pandas
 numpy
 openpyxl
 reportlab
 requests
-Authlib>=1.3.2
