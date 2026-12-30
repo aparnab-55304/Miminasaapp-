@@ -375,12 +375,7 @@ if not st.user.get("is_logged_in", False):
 
     if login_clicked:
         st.login()
-import os, importlib.metadata as md
-try:
-    st.write("Authlib:", md.version("Authlib"))
-except md.PackageNotFoundError:
-    st.write("Authlib: NOT INSTALLED")
-st.write("Files beside app.py:", os.listdir(os.path.dirname(os.path.abspath(__file__))))
+
     # This description remains directly below the Login heading.
     st.markdown("""
     <div class="login-container">
@@ -3869,4 +3864,8 @@ with tab_edit_assessment:
 # ==================================================
 with tab_report:
     # Runs in its own namespace, so its functions do not overwrite the ones above.
-    runpy.run_path("co_dashboard.py")
+    dashboard_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "co_dashboard.py")
+    if os.path.exists(dashboard_file):
+        runpy.run_path(dashboard_file)
+    else:
+        st.warning("co_dashboard.py was not found beside app.py.")
