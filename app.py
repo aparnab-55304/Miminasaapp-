@@ -375,7 +375,12 @@ if not st.user.get("is_logged_in", False):
 
     if login_clicked:
         st.login()
-
+import os, importlib.metadata as md
+try:
+    st.write("Authlib:", md.version("Authlib"))
+except md.PackageNotFoundError:
+    st.write("Authlib: NOT INSTALLED")
+st.write("Files beside app.py:", os.listdir(os.path.dirname(os.path.abspath(__file__))))
     # This description remains directly below the Login heading.
     st.markdown("""
     <div class="login-container">
