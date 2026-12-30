@@ -5,3 +5,4 @@ numpy
 openpyxl
 requests
 reportlab
+othlib>=1.3.2
