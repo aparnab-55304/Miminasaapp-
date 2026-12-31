@@ -40,8 +40,19 @@ for key, value in defaults.items():
 # ==================================================
 
 def normalize_email(value):
-    """Remove surrounding spaces and convert an email to lowercase."""
-    return str(value).strip().lower()
+
+    if pd.isna(value):
+        return ""
+
+    value = unicodedata.normalize("NFKC", str(value))
+
+    value = "".join(
+        char for char in value
+        if not char.isspace()
+        and unicodedata.category(char) != "Cf"
+    )
+
+    return value.casefold()
 
 def logout_user():
 
@@ -494,9 +505,8 @@ def find_column(df, possible_names):
 # ==================================================
 # 6. LOAD TEACHER DATA
 # ==================================================
-
 @st.cache_data(show_spinner=False)
-def load_teacher_data(file_path):
+def load_student_data(file_path, file_signature):
 
     teachers = pd.read_excel(
         file_path,
