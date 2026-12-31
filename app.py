@@ -505,8 +505,12 @@ def find_column(df, possible_names):
 # ==================================================
 # 6. LOAD TEACHER DATA
 # ==================================================
+# ==================================================
+# 6. LOAD TEACHER DATA
+# ==================================================
+
 @st.cache_data(show_spinner=False)
-def load_student_data(file_path, file_signature):
+def load_teacher_data(file_path):
 
     teachers = pd.read_excel(
         file_path,
